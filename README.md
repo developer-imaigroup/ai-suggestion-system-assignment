@@ -1,93 +1,247 @@
-# Ai Suggestion System Assignment
+<div align="center">
+  <img src="assets/images/imai-group-logo.jpg" alt="Imai Group Company Logo" width="200" height="auto">
+</div>
 
+# 🚀 Full Stack Web Development Assessment - Imai Group Company
 
+## 🧠 AI Prompt Enhancement System
 
-## Getting started
+---
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## 🎯 Project Overview
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+Develop a small full-stack web application that integrates an AI API to provide:
 
-## Add your files
+- ⚡ Final optimized prompts on demand for image/video generation
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+This assignment focuses on evaluating your full-stack development skills, API integration, and architecture decisions, not building a complete production AI system.
 
+## 🎯 Project Goal
+
+Build a small full-stack system that uses an LLM to improve user prompts for better image or video generation quality.
+
+The app should:
+
+- Generate a final optimized prompt on demand
+- Support two enhancement modes: Image Prompt Enhancement and Video Prompt Enhancement
+- Return output formatted for image/video tools (for example: style, camera, lighting, negative prompt)
+
+Success means the final prompt is:
+
+- Clearer
+- More detailed
+- More generation-ready than the original input
+
+You can use a free Google Gemini model for this assessment.  
+Reference: https://ai.google.dev/gemini-api/docs
+
+---
+
+## ⚠️ Important Note: Partial Completion is Acceptable
+
+You don't need to complete every feature.
+
+What we're looking for:
+
+- Your coding style and architecture decisions
+- Clean separation of concerns
+- How you approach async workflows
+- Quality over quantity
+
+Feel free to:
+
+- Implement only core features
+- Focus on areas where you want to showcase your skills
+- Document what you would improve with more time
+
+### Minimum Pass Scope
+
+At minimum, the submission should include:
+
+- Working prompt enhancement flow with final optimized prompt output
+- Basic loading and error states in the UI
+- Clear setup instructions to run locally
+
+---
+
+## 📋 Functional Requirements
+
+### 1️⃣ Prompt Enhancement Flow
+
+When the user clicks Generate:
+
+- Select enhancement mode (Image or Video)
+- Send full input to backend API
+- Call AI service
+- Return finalized optimized prompt
+
+### 2️⃣ User Experience
+
+- Loading state during requests
+- Error handling with clear feedback
+- Basic responsive layout
+- Clear mode selection between image and video enhancement
+
+UI design is not the focus.
+
+---
+
+## 🛠 Technical Requirements
+
+You may use any tech stack you are comfortable with.
+
+Our current internal environment (for context only, not required) includes:
+
+- Frontend: Next.js / React
+- Backend/API: ElysiaJS or FastAPI (Python)
+- Database: PostgreSQL
+- Containerization: Docker
+
+---
+
+## 📊 Evaluation Criteria
+
+### 🧱 Architecture & API Design (30%)
+
+- Clear separation between frontend, backend API, and LLM integration logic
+- Proper request validation
+- Consistent API responses
+
+### ⚙️ Fullstack Implementation (25%)
+
+- Prompt enhancement flow implemented
+- Image prompt enhancement mode implemented
+- Video prompt enhancement mode implemented
+- Async request handling
+- Output is useful for image/video generation use cases
+
+### 🧼 Code Quality (15%)
+
+- Clean folder structure
+- Maintainable components
+- Readable code
+
+### 🎨 UX Implementation (10%)
+
+- Loading indicators
+- Error messaging
+- Clear display of final optimized prompt
+- Clear indication of selected mode (image/video)
+
+### 📚 Documentation (10%)
+
+- Clear README
+- Setup instructions
+- Explanation of design decisions
+
+### 🧪 Testing & Reliability (10%)
+
+- Core flow covered by automated tests
+- Stable behavior for async calls and failures
+- Clear instructions to run tests
+- Edge cases covered (empty input, API failures)
+- Mode-specific behavior covered (image vs video enhancement)
+
+### 🏆 Bonus Points (Optional)
+
+- Streaming AI response
+- Simple caching
+- Docker setup
+- Live deployment
+- Structured output for image/video prompt controls (style, camera, lighting, negative prompt)
+
+Bonus scoring guidance:
+
+- Optional checklist items contribute to bonus consideration
+- Bonus points can improve ranking but are not required for a passing submission
+
+---
+
+## 🧭 User Flow Diagram
+
+Use this flowchart as the primary implementation guide for behavior and sequence.
+API design details (routes, payload shape, status codes, and service boundaries) are intentionally left open for you to design.
+
+```mermaid
+flowchart TD
+
+A[User opens page] --> B[User enters prompt]
+B --> C[User selects mode: Image or Video]
+C --> D{User clicks Generate}
+D --> E[Request Generate API]
+E --> F[Backend Validate]
+F --> G[LLM API]
+G --> H[Return Optimized Prompt]
+H --> I[Display Result Panel]
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/imsnap/assignments/ai-suggestion-system-assignment.git
-git branch -M main
-git push -uf origin main
-```
 
-## Integrate with your tools
+---
 
-* [Set up project integrations](https://gitlab.com/imsnap/assignments/ai-suggestion-system-assignment/-/settings/integrations)
+## 📝 Submission Guidelines
 
-## Collaborate with your team
+### Repository Requirements
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+- Public Git repository
+- Clear commit history
+- Descriptive repo name
 
-## Test and Deploy
+Example: `ai-prompt-enhancement-assignment`
 
-Use the built-in continuous integration in GitLab.
+### Submission
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+Please include:
 
-***
+- Repository URL
+- Brief explanation of your implementation approach
+- Any notes or tradeoffs
 
-# Editing this README
+#### How to Submit
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+1. Send your submission email to `kittisup@imaigroup.ai`.
+2. Use subject: `Full Stack Assessment Submission - [Your Name]`.
+3. Include all items listed above and ensure your repository is public.
 
-## Suggestions for a good README
+### Submission Checklist
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+#### Required Checklist
 
-## Name
-Choose a self-explaining name for your project.
+- [ ] Core functional requirements implemented (prompt enhancement flow)
+- [ ] Image and video enhancement modes implemented
+- [ ] Code linting and formatting applied
+- [ ] API documentation complete (OpenAPI/Swagger or equivalent)
+- [ ] README with setup instructions
+- [ ] Public repository created and accessible
+- [ ] Email submission sent with required information
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+#### Optional Checklist
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+- [ ] Docker setup working locally
+- [ ] CI/CD pipeline configured
+- [ ] Live demo deployed and accessible
+- [ ] Security measures implemented
+- [ ] Accessibility requirements met
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Optional checklist items map to bonus scoring in the evaluation section.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+---
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+## ⏰ Timeline
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+- **Estimated effort**: 5-7 focused hours
+- **Suggested timeline**: Submit within 5 days of the assignment date
+- **Extensions**: Available upon request (up to a total of 7 days from assignment date)
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+---
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## 📞 Support
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+For questions or clarifications about the assessment:
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+- Email: kittisup@imaigroup.ai
+- Website: https://imaigroup.ai/
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+---
 
-## License
-For open source projects, say how it is licensed.
+![Fun GIF](https://media.giphy.com/media/LqW9dLVjQm3cs/giphy.gif)
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+**Good luck! We're excited to see your implementation! 🚀**
