@@ -242,6 +242,6 @@ For questions or clarifications about the assessment:
 
 ---
 
-![Fun GIF](https://media.giphy.com/media/LqW9dLVjQm3cs/giphy.gif)
+![Fun GIF](https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExdHB2OXNibXFpd3VmODQ1ZGprMXJnY2cwYnNmbDlubGI0ZTRuenZxdiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/fADf4RUs3hUFvHz18o/giphy.gif)
 
-**Good luck! We're excited to see your implementation! 🚀**
+**ALL Good Sir 🫡**
